@@ -1,70 +1,103 @@
-# Getting Started with Create React App
+# 💰 Wealth Curator — Personal Finance Dashboard
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A production-quality Personal Finance Dashboard built with React.
 
-## Available Scripts
+🔗 **Live Demo:** https://wealth-curator-one.vercel.app
 
-In the project directory, you can run:
+---
 
-### `npm start`
+## 🚀 Tech Stack
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- React 18
+- Recharts (data visualization)
+- Vercel (deployment)
+- Google Analytics GA4 (event tracking)
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+---
 
-### `npm test`
+## 📁 Architecture
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+src/
+├── components/       # Reusable UI components
+├── hooks/            # Custom React hooks
+├── data/             # Mock JSON data
+├── pages/            # Dashboard page
+├── styles/           # Global CSS tokens
+└── utils/            # Helper functions
 
-### `npm run build`
+---
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## 🪝 Custom Hooks
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### `useFetch`
+Handles async data fetching with loading, error, and success states. Prevents memory leaks with a cancellation flag.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### `useDebounce`
+Delays search input processing by 300ms. Prevents excessive filtering on every keystroke.
 
-### `npm run eject`
+### `useLocalStorage`
+Persists user preferences (like dark mode) across page refreshes using localStorage.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+### `useAnalytics`
+Tracks user interactions (page views, search, CTA clicks) and sends events to Google Analytics GA4.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+---
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## ⚡ Performance Optimizations
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+- **Lazy loading** — Dashboard loaded with `React.lazy()` and `Suspense`
+- **Code splitting** — Automatic chunk splitting via Create React App
+- **Memoization** — `React.memo` on SummaryCards, `useMemo` for filtered transactions, `useCallback` in useFetch
+- **Debounced search** — Prevents unnecessary re-renders on every keystroke
 
-## Learn More
+---
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## 🔍 SEO Techniques
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+- Semantic HTML (`<main>`, `<header>`, `<aside>`, `<nav>`, `<section>`)
+- Meta title and description tags
+- Open Graph tags (og:title, og:description, og:type, og:url)
+- Accessibility: `aria-label`, `htmlFor`, keyboard navigation support
 
-### Code Splitting
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+## 📊 Google Analytics Events
 
-### Analyzing the Bundle Size
+| Event | Trigger |
+|---|---|
+| `page_view` | Dashboard loads |
+| `search_used` | User types in search |
+| `alert_dismissed` | User dismisses an alert |
+| `strategy_clicked` | User clicks Execute Strategy |
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+---
 
-### Making a Progressive Web App
+## 🎨 UI Features
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+- Dark navy theme (`#0a0f1e`)
+- Sidebar navigation
+- Summary cards with live badges
+- AI Strategy card with CTA buttons
+- Spending Composition with animated progress bars
+- Spending Breakdown bar chart (Recharts)
+- Recent Activity table with category badges
+- Active Alerts with dismiss functionality
+- Financial Insights cards
 
-### Advanced Configuration
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+## 🏃 Running Locally
 
-### Deployment
+```bash
+npm install
+npm start
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+---
 
-### `npm run build` fails to minify
+## Trade-offs
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+--- 
+
+Used inline styles instead of CSS modules for speed — would use styled-components in production
+Mock data instead of real API — would connect to Plaid or similar in production
+No authentication — would add JWT auth in production
